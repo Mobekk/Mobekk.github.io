@@ -6,36 +6,26 @@ title: Home
 <section class="hero">
     <h1 class="title">
         <span class="title-line">Security &</span>
-        <span class="title-line">Other "Things" </span>
+        <span class="title-line">Other Things</span>
     </h1>
-    <p class="subtitle">Documenting my ventures, thoughts and ideas.</p>
+    <p class="subtitle">I’m Bjørn Mobekk. I write about cybersecurity, what I’m building in my home lab, and what I learn along the way.</p>
 </section>
 
 <section class="posts-grid">
     {% for post in site.posts %}
     <article class="post-card">
         <div class="post-card-content">
-            <div class="post-meta">
-                <time>{{ post.date | date: "%Y-%m-%d" }}</time>
-                <span class="separator">//</span>
-                <span class="read-time">{{ post.read_time | default: "5" }} min read</span>
-            </div>
-            <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            {% include post-meta.html post=post %}
+            <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
             <p class="excerpt">
-                {{ post.excerpt | strip_html | truncatewords: 30 }}
+                {{ post.excerpt | strip_html | truncatewords: 30 | escape_once }}
             </p>
-            {% if post.tags %}
-            <div class="tags">
-                {% for tag in post.tags %}
-                <span class="tag tag-{{ tag }}">{{ tag }}</span>
-                {% endfor %}
-            </div>
-            {% endif %}
+            {% include topics.html post=post %}
         </div>
         
         {% if post.image %}
         <div class="post-card-image">
-            <img src="{{ post.image | relative_url }}" alt="{{ post.title }}">
+            <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
         </div>
         {% endif %}
     </article>

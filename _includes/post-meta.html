@@ -1,0 +1,7 @@
+{% assign entry = include.post %}
+{% assign minutes = entry.content | strip_html | number_of_words | divided_by: 220.0 | ceil | at_least: 1 %}
+<div class="post-meta">
+    <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y-%m-%d" }}</time>
+    <span class="separator" aria-hidden="true">//</span>
+    <span>{{ entry.read_time | default: minutes }} min read</span>
+</div>

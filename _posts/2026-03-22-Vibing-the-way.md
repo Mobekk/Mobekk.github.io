@@ -1,10 +1,10 @@
 ---
 layout: post
-title: Your AI Built a Beautiful House, but nobody Locked the door.
+title: Your AI Built a Beautiful House, but Nobody Locked the Door
 categories:
   - VibeCoding
   - Security
-excerpt: Oh boy.. This will be a long one.
+excerpt: What can go wrong when you ship AI-generated code, and which questions should you ask before you put it online?
 image: /assets/images/lock_the_door.png
 date: 2026-03-23
 read_time: 10

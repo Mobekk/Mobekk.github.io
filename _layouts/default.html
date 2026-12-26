@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
+    {% seo %}
     <link rel="me" href="https://infosec.exchange/@Mobekk">
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Archivo:wght@300;600;900&display=swap" rel="stylesheet">
     {% feed_meta %}
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="grain-overlay"></div>
     
     <header>
@@ -24,21 +25,23 @@
             </div>
             <div class="nav-links">
                 <a href="{{ '/' | relative_url }}">posts</a>
-                <a href="{{ '/about' | relative_url }}">about</a>
+                <a href="{{ '/about/' | relative_url }}">about</a>
             </div>
         </nav>
     </header>
 
-    <main class="container">
+    <main id="main" class="container">
         {{ content }}
     </main>
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 [Bjørn Mobekk]. All rights reserved.</p>
+            <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}. All rights reserved.</p>
             <div class="footer-links">
-                <a href="https://github.com/Mobekk" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/bjørn-mobekk-204710183" target="_blank">LinkedIn</a>
+                <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+                <a href="https://infosec.exchange/@Mobekk" rel="me">Mastodon</a>
+                <a href="https://github.com/Mobekk">GitHub</a>
+                <a href="https://www.linkedin.com/in/bjørn-mobekk-204710183">LinkedIn</a>
             </div>
         </div>
     </footer>

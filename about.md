@@ -10,9 +10,9 @@ permalink: /about/
 
 <section class="post-content">
     <p>
-        I'm Bjørn, a cybersecurity engineer from Western-Norway who probably spends too much time on my computer.
+        I'm Bjørn, a cybersecurity engineer from western Norway who probably spends too much time on my computer.
         Most weekends you'll find me messing around with home lab setups or falling down rabbit holes trying to understand some new technology.
-        I got into security because I like solving puzzles, and you get to experience so many different fields a long with it! I think the best way to get better at this stuff is to share what you learn and learn from others doing the same.
+        I got into security because I like solving puzzles, and you get to experience so many different fields along with it! I think the best way to get better at this stuff is to share what you learn and learn from others doing the same.
     </p>
     <p>
         When I'm not neck-deep in vulnerability management or figuring out what people are actually trying to do from usually obfuscated requests at work, I'm hiking Norway's trails, gaming or throwing discs at the disc golf range. (And let's not forget my Motorcycle addiction - oh spring, oh spring, where are you?)
@@ -28,7 +28,7 @@ permalink: /about/
         Want to discuss security, collaborate on a project, or just say hi? Find me on:
     </p>
     <ul>
-        <li><a href="https://github.com/Mobekk">GitHub</a> - There ain't a lot happening here yet.. But there will!</li>
+        <li><a href="https://github.com/Mobekk">GitHub</a> - Projects and code</li>
         <li><a href="https://www.linkedin.com/in/bjørn-mobekk-204710183">LinkedIn</a> - Connect professionally</li>
         <li>Email - <a href="mailto:hello@mobekk.blog">hello@mobekk.blog</a></li>
     </ul>
@@ -38,6 +38,6 @@ permalink: /about/
 
     <h2>Disclaimer</h2>
     <p>
-        It's important to note, that everything on this blog are my personal thoughts, opinions and ocassional ramblings! They do not represent the views of my Employer, co-workers or anyone else for that matter.
+        The thoughts, opinions and occasional ramblings here are my own. I don’t speak for my employer or my colleagues.
     </p>
 </section>

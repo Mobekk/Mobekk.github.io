@@ -11,7 +11,7 @@
     --bg-secondary: #12161e;
     --bg-card: #151921;
     --text-primary: #e6e6e6;
-    --text-secondary: #8b92a0;
+    --text-secondary: #acb6c4;
     --accent-green: #00ff9f;
     --accent-cyan: #00d9ff;
     --accent-red: #ff3366;
@@ -29,7 +29,7 @@ body {
     font-family: var(--font-sans);
     font-weight: 300;
     line-height: 1.7;
-    overflow-x: hidden;
+    overflow-wrap: anywhere;
 }
 
 /* Grain overlay for texture */
@@ -89,7 +89,7 @@ nav {
 
 .cursor {
     color: var(--accent-green);
-    animation: blink 1.2s ease-in-out infinite;
+    animation: blink 1.2s ease-in-out 3;
 }
 
 @keyframes blink {
@@ -371,21 +371,21 @@ footer .container {
 
 .post-cover-image {
     width: 100%;
-    max-height: 400px;
+    max-height: clamp(200px, 48vw, 400px);
     overflow: hidden;
     margin-top: 2rem;
 }
 
 .post-cover-image img {
     width: 100%;
-    height: 400px;
+    height: clamp(200px, 48vw, 400px);
     object-fit: cover;
     object-position: center;
     display: block;
 }
 
 .post-title {
-    font-size: 3rem;
+    font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 900;
     line-height: 1.2;
     margin-bottom: 1rem;
@@ -526,3 +526,78 @@ footer .container {
     font-size: inherit !important;
 }
 
+html {
+    scroll-padding-top: 7rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 4px;
+}
+
+.skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 101;
+    padding: 0.5rem 1rem;
+    color: var(--bg-primary);
+    background: var(--accent-green);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.post-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.post-meta, .footer-links, nav {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    header, .post-content {
+        padding-block: 1rem;
+    }
+
+    .nav-links, .footer-links {
+        gap: 0.75rem;
+        justify-content: center;
+    }
+
+    .post-card {
+        padding: 1.25rem;
+        gap: 1rem;
+    }
+
+    .hero, .post-header {
+        padding: 2rem 0 1rem;
+    }
+
+    .post-content p {
+        font-size: 1.0625rem;
+        line-height: 1.75;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor, .hero, .post-header, .post-content {
+        animation: none;
+    }
+
+    *, *::before, *::after {
+        transition: none;
+    }
+
+    .post-card:hover .post-card-image img {
+        transform: none;
+    }
+}

@@ -1,0 +1,8 @@
+{% assign topics = include.post.tags | concat: include.post.categories | uniq %}
+{% if topics.size > 0 %}
+<div class="tags">
+    {% for topic in topics %}
+    <span class="tag tag-{{ topic | slugify }}">{{ topic | escape }}</span>
+    {% endfor %}
+</div>
+{% endif %}
