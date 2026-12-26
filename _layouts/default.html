@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+    <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {% seo %}
+    <title>{% if page.title %}{{ page.title | escape }} - {% endif %}{{ site.title | escape }}</title>
+    <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
     <link rel="me" href="https://infosec.exchange/@Mobekk">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Archivo:wght@300;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ "/assets/css/fonts.css" | relative_url | escape }}">
+    <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url | escape }}">
     {% feed_meta %}
 </head>
 <body>
@@ -24,8 +26,8 @@
                 <span class="cursor">_</span>
             </div>
             <div class="nav-links">
-                <a href="{{ '/' | relative_url }}">posts</a>
-                <a href="{{ '/about/' | relative_url }}">about</a>
+                <a href="{{ '/' | relative_url | escape }}">posts</a>
+                <a href="{{ '/about' | relative_url | escape }}">about</a>
             </div>
         </nav>
     </header>
@@ -36,12 +38,12 @@
 
     <footer>
         <div class="container">
-            <p>&copy; {{ site.time | date: '%Y' }} {{ site.author }}. All rights reserved.</p>
+            <p>&copy; {{ site.time | date: '%Y' }} {{ site.author | escape }}. All rights reserved.</p>
             <div class="footer-links">
-                <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+                <a href="{{ "/feed.xml" | relative_url | escape }}">RSS</a>
                 <a href="https://infosec.exchange/@Mobekk" rel="me">Mastodon</a>
-                <a href="https://github.com/Mobekk">GitHub</a>
-                <a href="https://www.linkedin.com/in/bjørn-mobekk-204710183">LinkedIn</a>
+                <a href="https://github.com/Mobekk" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/bjørn-mobekk-204710183" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
         </div>
     </footer>

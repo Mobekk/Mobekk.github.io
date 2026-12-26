@@ -3,5 +3,5 @@
 <div class="post-meta">
     <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: "%Y-%m-%d" }}</time>
     <span class="separator" aria-hidden="true">//</span>
-    <span>{{ entry.read_time | default: minutes }} min read</span>
+    <span>{{ entry.read_time | default: minutes | escape }} min read</span>
 </div>

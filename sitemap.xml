@@ -1,0 +1,10 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% assign entries = site.html_pages | concat: site.posts %}
+  {% for entry in entries %}{% unless entry.sitemap == false %}
+  <url><loc>{{ entry.url | absolute_url | xml_escape }}</loc></url>
+  {% endunless %}{% endfor %}
+</urlset>

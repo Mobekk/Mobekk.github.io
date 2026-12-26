@@ -10,7 +10,7 @@ Use Ruby 3.4 and Bundler. Run these commands from the repository root.
 gem install bundler -v 2.7.2
 bundle config set --local path vendor/bundle
 bundle install
-bundle exec jekyll serve --livereload
+bundle exec jekyll serve
 ```
 
 Open http://localhost:4000/. Edit the source files, since Jekyll regenerates _site on each build.
@@ -30,6 +30,7 @@ Run `bundle update` to refresh dependencies and review the changes to
 Run the same checks as CI before publishing.
 
 ```sh
-JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter
-bundle exec ruby _scripts/check.rb
+JEKYLL_ENV=production bundle exec jekyll build --safe --strict_front_matter
+python3 scripts/check_site.py _site
+python3 scripts/test_templates.py
 ```

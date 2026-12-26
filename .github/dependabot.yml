@@ -3,11 +3,10 @@ updates:
   - package-ecosystem: bundler
     directory: /
     schedule:
-      interval: monthly
-    groups:
-      gems:
-        patterns: ["*"]
+      interval: weekly
+    open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+    open-pull-requests-limit: 5

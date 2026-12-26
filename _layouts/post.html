@@ -4,13 +4,15 @@ layout: default
 
 <article>
     <div class="post-header">
-        <a href="{{ '/' | relative_url }}" class="back-link">Back to posts</a>
+        <a href="{{ '/' | relative_url | escape }}" class="back-link">Back to posts</a>
         <h1 class="post-title">{{ page.title | escape }}</h1>
         {% include post-meta.html post=page %}
         {% include topics.html post=page %}
-        {% if page.image %}
+        {% assign image_file = site.static_files | where: "path", page.image | first %}
+        {% assign image_prefix = page.image | slice: 0, 15 %}
+        {% if image_file and image_prefix == "/assets/images/" %}
         <div class="post-cover-image">
-            <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">
+            <img src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | default: page.title | escape }}">
         </div>
         {% endif %}
     </div>

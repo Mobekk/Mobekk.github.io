@@ -2,7 +2,7 @@
 {% if topics.size > 0 %}
 <div class="tags">
     {% for topic in topics %}
-    <span class="tag tag-{{ topic | slugify }}">{{ topic | escape }}</span>
+    <span class="tag tag-{{ topic | slugify | escape }}">{{ topic | escape }}</span>
     {% endfor %}
 </div>
 {% endif %}

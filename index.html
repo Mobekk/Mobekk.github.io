@@ -16,16 +16,18 @@ title: Home
     <article class="post-card">
         <div class="post-card-content">
             {% include post-meta.html post=post %}
-            <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+            <h2><a href="{{ post.url | relative_url | escape }}">{{ post.title | escape }}</a></h2>
             <p class="excerpt">
-                {{ post.excerpt | strip_html | truncatewords: 30 | escape_once }}
+                {{ post.excerpt | strip_html | truncatewords: 30 | escape }}
             </p>
             {% include topics.html post=post %}
         </div>
         
-        {% if post.image %}
+        {% assign image_file = site.static_files | where: 'path', post.image | first %}
+        {% assign image_prefix = post.image | slice: 0, 15 %}
+        {% if image_file and image_prefix == '/assets/images/' %}
         <div class="post-card-image">
-            <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+            <img src="{{ post.image | relative_url | escape }}" alt="" loading="lazy">
         </div>
         {% endif %}
     </article>
